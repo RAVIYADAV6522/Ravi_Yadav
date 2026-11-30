@@ -21,10 +21,13 @@ const outfit = Outfit({
   weight: ["600", "700"],
 });
 
+// Only used for small labels below the fold (and the typewriter caret), so it
+// shouldn't compete with the hero's fonts and image for first-load bandwidth.
 const jetbrains = JetBrains_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
   display: "swap",
+  preload: false,
 });
 
 export const metadata: Metadata = {
