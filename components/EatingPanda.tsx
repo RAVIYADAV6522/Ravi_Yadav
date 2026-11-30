@@ -1,5 +1,6 @@
 "use client";
 
+import { useInView } from "framer-motion";
 import { useEffect, useRef, useState } from "react";
 
 type EatingPandaProps = {
@@ -16,11 +17,13 @@ type EatingPandaProps = {
 export function EatingPanda({ eatingActive }: EatingPandaProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [hop, setHop] = useState(false);
+  // Only follow the cursor while the panda is (nearly) on screen.
+  const onScreen = useInView(ref, { margin: "100px" });
 
   // Easter egg: the panda's pupils follow your cursor around the page.
   useEffect(() => {
     const el = ref.current;
-    if (!el || !window.matchMedia("(hover: hover)").matches) return;
+    if (!el || !onScreen || !window.matchMedia("(hover: hover)").matches) return;
     let frame = 0;
     let px = 0;
     let py = 0;
@@ -46,7 +49,7 @@ export function EatingPanda({ eatingActive }: EatingPandaProps) {
       window.removeEventListener("pointermove", onMove);
       if (frame) cancelAnimationFrame(frame);
     };
-  }, []);
+  }, [onScreen]);
 
   return (
     <div
