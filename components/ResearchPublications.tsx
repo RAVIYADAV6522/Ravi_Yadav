@@ -46,7 +46,7 @@ export function ResearchPublications({ publications }: { publications: Publicati
               className="group/pub flex flex-col gap-2 border-b border-slate-200/80 pb-8 last:border-0 dark:border-slate-700"
             >
               <a
-                href={pub.githubUrl}
+                href={pub.paperUrl ?? pub.githubUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group inline-flex items-start gap-2 font-heading text-lg font-semibold text-primary hover:underline"
@@ -78,15 +78,28 @@ export function ResearchPublications({ publications }: { publications: Publicati
                   ))}
                 </ul>
               )}
-              <a
-                href={pub.githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-fit items-center gap-1 text-sm font-medium text-slate-700 hover:text-primary dark:text-slate-300"
-              >
-                {pub.githubLabel ?? "GitHub repository"}
-                <ExternalLink className="h-3.5 w-3.5" />
-              </a>
+              <div className="mt-1 flex flex-wrap items-center gap-x-5 gap-y-2">
+                {pub.paperUrl && (
+                  <a
+                    href={pub.paperUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-fit items-center gap-1 text-sm font-semibold text-primary hover:underline dark:text-teal-300"
+                  >
+                    {pub.paperLabel ?? "Read the paper"}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
+                <a
+                  href={pub.githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex w-fit items-center gap-1 text-sm font-medium text-slate-700 hover:text-primary dark:text-slate-300"
+                >
+                  {pub.githubLabel ?? "GitHub repository"}
+                  <ExternalLink className="h-3.5 w-3.5" />
+                </a>
+              </div>
             </m.li>
           ))}
         </ul>

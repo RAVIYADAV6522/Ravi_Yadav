@@ -226,6 +226,9 @@ export type Publication = {
   /** Venue / status line shown under the authors. */
   status: string;
   bullets?: string[];
+  /** Published paper (e.g. IEEE Xplore); the title links here when set. */
+  paperUrl?: string;
+  paperLabel?: string;
   githubUrl: string;
   githubLabel?: string;
 };
@@ -237,10 +240,12 @@ export const publications: Publication[] = [
     status:
       "18th Asia Pacific Power and Energy Engineering Conference (APPEEC), Singapore · August 2026 · IEEE · Paper ID 190",
     bullets: [
-      "Accepted and presented at IEEE APPEEC 2026; conference proceedings publication pending.",
+      "Accepted, presented and published at IEEE APPEEC 2026; available on IEEE Xplore.",
       "Stage 1 of the Watt-IF research project; Stages 2 and 3 under active development, targeting ICML.",
       "Provisional patent filed.",
     ],
+    paperUrl: "https://ieeexplore.ieee.org/abstract/document/11749997",
+    paperLabel: "IEEE Xplore",
     githubUrl: "https://github.com/HackHeroic/Watt-IF",
     githubLabel: "Watt-IF on GitHub",
   },
