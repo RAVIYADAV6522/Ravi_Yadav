@@ -1,92 +1,64 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { PortfolioLoadProvider } from "@/components/PortfolioLoadContext";
 
+const SEEN_KEY = "ry-intro-seen";
+/** Must match the `.page-loader` animation delay + duration in globals.css. */
+const INTRO_MS = 1050;
+
 /**
- * Full-screen intro loader on hard refresh / first paint. Hides once the web fonts
- * are ready (after a short minimum so it doesn't just flash). It deliberately does
- * not wait for `window.load`: on slow mobile networks that kept the splash up for
- * seconds even though the page was already usable.
+ * Branded "RY" intro, shown once per browser session.
+ *
+ * It is rendered into the static HTML and animated purely with CSS, so it plays
+ * and dismisses itself without waiting for JavaScript, fonts or hydration. An
+ * inline script in <head> (see layout.tsx) adds `.no-intro` to <html> on repeat
+ * visits / reduced motion, which hides it before the first paint.
  */
 export function PageLoader({ children }: { children: React.ReactNode }) {
   const [ready, setReady] = useState(false);
+  const [mounted, setMounted] = useState(true);
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const skip = document.documentElement.classList.contains("no-intro");
+    try {
+      sessionStorage.setItem(SEEN_KEY, "1");
+    } catch {
+      /* storage blocked: intro just plays again next time */
+    }
+    if (skip) {
       setReady(true);
+      setMounted(false);
       return;
     }
-
-    const minVisibleMs = 600;
-    const started = performance.now();
-    let failSafeId: ReturnType<typeof setTimeout> | undefined;
-
-    const unlockScroll = () => {
-      document.body.style.overflow = "";
-    };
-
-    const finish = () => {
-      if (failSafeId !== undefined) {
-        clearTimeout(failSafeId);
-        failSafeId = undefined;
-      }
-      const elapsed = performance.now() - started;
-      const wait = Math.max(0, minVisibleMs - elapsed);
-      window.setTimeout(() => {
-        setReady(true);
-        unlockScroll();
-      }, wait);
-    };
-
-    document.body.style.overflow = "hidden";
-
-    failSafeId = setTimeout(() => {
-      failSafeId = undefined;
+    const id = window.setTimeout(() => {
       setReady(true);
-      unlockScroll();
-    }, 1800);
-
-    void document.fonts.ready.then(finish).catch(finish);
-
-    return () => {
-      if (failSafeId !== undefined) clearTimeout(failSafeId);
-      unlockScroll();
-    };
+      setMounted(false);
+    }, INTRO_MS);
+    return () => window.clearTimeout(id);
   }, []);
 
   return (
     <PortfolioLoadProvider ready={ready}>
       {children}
-
-      <AnimatePresence>
-        {!ready && (
-          <motion.div
-            key="page-loader"
-            role="status"
-            aria-live="polite"
-            aria-label="Loading"
-            className="fixed inset-0 z-[100] flex flex-col items-center justify-center gap-6 bg-[var(--background)]"
-            initial={{ opacity: 1, clipPath: "inset(0% 0% 0% 0%)" }}
-            exit={{ opacity: 0.6, clipPath: "inset(0% 0% 100% 0%)" }}
-            transition={{ duration: 0.75, ease: [0.76, 0, 0.24, 1] }}
-          >
-            <LoaderSvg />
-            <p className="text-sm font-medium text-gray-text">Loading portfolio…</p>
-            <div className="h-[2px] w-40 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
-              <motion.div
-                className="h-full w-1/2 rounded-full bg-gradient-to-r from-accent-mint via-accent-lavender to-accent-coral"
-                animate={{ x: ["-100%", "200%"] }}
-                transition={{ duration: 1.1, repeat: Infinity, ease: "easeInOut" }}
-              />
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {mounted && (
+        <div
+          className="page-loader fixed inset-0 z-[100] flex flex-col items-center justify-center gap-5 bg-[var(--background)]"
+          role="status"
+          aria-label="Loading"
+        >
+          <LoaderSvg />
+          <div className="h-[2px] w-32 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+            <div className="page-loader__bar h-full w-1/2 rounded-full bg-gradient-to-r from-accent-mint via-accent-lavender to-accent-coral" />
+          </div>
+        </div>
+      )}
     </PortfolioLoadProvider>
   );
 }
+
+/** Script for <head>: hide the intro before first paint when it shouldn't play. */
+export const introSkipScript = `try{if(sessionStorage.getItem("${SEEN_KEY}")||matchMedia("(prefers-reduced-motion: reduce)").matches)document.documentElement.classList.add("no-intro")}catch(e){}`;
 
 /** "RY" monogram that draws itself, with the brand gradient. */
 function LoaderSvg() {
@@ -97,14 +69,12 @@ function LoaderSvg() {
     "M86 42 V70", // Y stem
   ];
   return (
-    <motion.svg
+    <svg
+      className="page-loader__logo"
       width={150}
       height={100}
       viewBox="0 0 120 82"
       fill="none"
-      initial={{ opacity: 0, scale: 0.92 }}
-      animate={{ opacity: 1, scale: 1 }}
-      transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
       aria-hidden
     >
       <defs>
@@ -115,25 +85,18 @@ function LoaderSvg() {
         </linearGradient>
       </defs>
       {strokes.map((d, i) => (
-        <motion.path
+        <path
           key={i}
           d={d}
+          pathLength={1}
+          className="page-loader__stroke"
+          style={{ animationDelay: `${i * 0.09}s` }}
           stroke="url(#ry-grad)"
           strokeWidth={7}
           strokeLinecap="round"
           strokeLinejoin="round"
-          initial={{ pathLength: 0, opacity: 0.2 }}
-          animate={{ pathLength: [0, 1, 1], opacity: [0.2, 1, 1] }}
-          transition={{
-            duration: 1.6,
-            times: [0, 0.6, 1],
-            delay: i * 0.18,
-            repeat: Infinity,
-            repeatDelay: 0.4,
-            ease: "easeInOut",
-          }}
         />
       ))}
-    </motion.svg>
+    </svg>
   );
 }

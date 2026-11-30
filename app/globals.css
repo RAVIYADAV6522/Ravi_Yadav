@@ -1166,3 +1166,41 @@ body {
     rgba(244, 114, 182, 0.5) 100%
   );
 }
+
+/* ==========================================================================
+   Intro loader (components/PageLoader.tsx) — pure CSS so it never waits on JS
+   ========================================================================== */
+.page-loader {
+  animation: page-loader-out 0.5s cubic-bezier(0.76, 0, 0.24, 1) 0.55s forwards;
+}
+.no-intro .page-loader {
+  display: none;
+}
+.page-loader__logo {
+  animation: page-loader-in 0.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+.page-loader__stroke {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: page-loader-draw 0.45s ease-out forwards;
+}
+.page-loader__bar {
+  animation: page-loader-bar 0.9s ease-in-out infinite;
+}
+@keyframes page-loader-out {
+  to {
+    clip-path: inset(0 0 100% 0);
+    opacity: 0.6;
+    visibility: hidden;
+  }
+}
+@keyframes page-loader-in {
+  from { opacity: 0; transform: scale(0.92); }
+}
+@keyframes page-loader-draw {
+  to { stroke-dashoffset: 0; }
+}
+@keyframes page-loader-bar {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(200%); }
+}
