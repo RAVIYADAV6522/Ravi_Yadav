@@ -4,7 +4,7 @@ import { CricketFox } from "@/components/CricketFox";
 import { SectionLabel } from "@/components/SectionLabel";
 
 import { RevealText } from "@/components/RevealText";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { HeadingAccent } from "@/components/HeadingAccent";
 import { SectionMotion } from "@/components/SectionMotion";
 import { scrollLiftProps } from "@/lib/motion";
@@ -28,7 +28,7 @@ export function AchievementsActivities({
         <HeadingAccent />
         <ul className="mt-10 space-y-6">
           {achievementsAndActivities.map((item, i) => (
-            <motion.li
+            <m.li
               key={i}
               {...scrollLiftProps(i)}
               className="spotlight flex gap-3 rounded-xl border border-slate-200/80 bg-white/75 p-5 text-base leading-relaxed text-slate-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300"
@@ -51,7 +51,7 @@ export function AchievementsActivities({
                   );
                 })()}
               </span>
-            </motion.li>
+            </m.li>
           ))}
         </ul>
       </div>

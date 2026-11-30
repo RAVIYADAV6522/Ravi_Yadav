@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { m, useReducedMotion } from "framer-motion";
 import { easingSmooth } from "@/lib/motion";
 
 const container = (delay: number) => ({
@@ -30,7 +30,7 @@ export function RevealText({ text, delay = 0 }: { text: string; delay?: number }
   return (
     <>
       <span className="sr-only">{text}</span>
-      <motion.span
+      <m.span
         aria-hidden
         className="inline"
         variants={container(delay)}
@@ -41,14 +41,14 @@ export function RevealText({ text, delay = 0 }: { text: string; delay?: number }
         {words.map((word, wi) => (
           <span key={wi} className="inline-block whitespace-nowrap">
             {Array.from(word).map((c, ci) => (
-              <motion.span key={ci} variants={char} className="inline-block">
+              <m.span key={ci} variants={char} className="inline-block">
                 {c}
-              </motion.span>
+              </m.span>
             ))}
             {wi < words.length - 1 ? " " : null}
           </span>
         ))}
-      </motion.span>
+      </m.span>
     </>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ExternalLink } from "lucide-react";
 import { useRef, useState } from "react";
 import { FaGithub } from "react-icons/fa6";
@@ -105,7 +105,7 @@ export function Activity({ siteConfig }: { siteConfig: SiteConfig }) {
         <HeadingAccent />
 
         <div className="mt-10 grid grid-cols-1 gap-6 [&>*]:min-w-0">
-          <motion.div
+          <m.div
             {...scrollLiftProps(0)}
             className="spotlight rounded-xl border border-slate-200/80 bg-white/75 p-5 dark:border-slate-700 dark:bg-slate-800/60 sm:p-6"
           >
@@ -137,9 +137,9 @@ export function Activity({ siteConfig }: { siteConfig: SiteConfig }) {
                 className="min-w-[560px] w-full dark:opacity-90 dark:[filter:invert(0.9)_hue-rotate(180deg)]"
               />
             </div>
-          </motion.div>
+          </m.div>
 
-          <motion.div
+          <m.div
             {...scrollLiftProps(1)}
             className="spotlight rounded-xl border border-slate-200/80 bg-white/75 p-5 dark:border-slate-700 dark:bg-slate-800/60 sm:p-6"
           >
@@ -164,7 +164,7 @@ export function Activity({ siteConfig }: { siteConfig: SiteConfig }) {
               fallbackLabel="See my LeetCode profile"
               className="mx-auto w-full max-w-[500px]"
             />
-          </motion.div>
+          </m.div>
         </div>
       </div>
     </section>

@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
+import { m, useMotionValue, useReducedMotion, useSpring } from "framer-motion";
 import { useRef, type ReactNode } from "react";
 
 /**
@@ -36,7 +36,7 @@ export function Magnetic({
   };
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       onPointerMove={onMove}
       onPointerLeave={reset}
@@ -44,6 +44,6 @@ export function Magnetic({
       className={className ?? "inline-flex"}
     >
       {children}
-    </motion.div>
+    </m.div>
   );
 }

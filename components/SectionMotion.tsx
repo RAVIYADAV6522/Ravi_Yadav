@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { sectionReveal, viewportOnce } from "@/lib/motion";
 
 export function SectionMotion({
@@ -13,7 +13,7 @@ export function SectionMotion({
   id?: string;
 }) {
   return (
-    <motion.section
+    <m.section
       id={id}
       className={className}
       initial="hidden"
@@ -22,6 +22,6 @@ export function SectionMotion({
       variants={sectionReveal}
     >
       {children}
-    </motion.section>
+    </m.section>
   );
 }

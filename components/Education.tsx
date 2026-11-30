@@ -4,7 +4,7 @@ import { GradPenguin } from "@/components/GradPenguin";
 import { SectionLabel } from "@/components/SectionLabel";
 
 import { RevealText } from "@/components/RevealText";
-import { motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import { m, useReducedMotion, useScroll, useSpring } from "framer-motion";
 import { useRef } from "react";
 import { CountUpText } from "@/components/CountUpText";
 import { HeadingAccent } from "@/components/HeadingAccent";
@@ -27,7 +27,7 @@ export function Education({ educationEntries }: { educationEntries: EducationEnt
       id="education"
       className="px-4 py-16 sm:px-6 sm:py-20 md:px-8 lg:py-24"
     >
-      <motion.div
+      <m.div
         className="mx-auto max-w-content"
         variants={staggerContainer}
         initial="hidden"
@@ -36,14 +36,14 @@ export function Education({ educationEntries }: { educationEntries: EducationEnt
       >
         <SectionLabel index={5} label="Academics" />
         <GradPenguin />
-        <motion.h2
+        <m.h2
           variants={staggerItem}
           className="font-heading text-3xl font-bold text-slate-900 dark:text-white md:text-4xl"
         >
           <RevealText text="Education" />
-        </motion.h2>
+        </m.h2>
         <HeadingAccent />
-        <motion.ul
+        <m.ul
           ref={listRef}
           variants={staggerContainer}
           className="relative mt-10 list-none space-y-6 py-0 pl-8 pr-0"
@@ -53,18 +53,18 @@ export function Education({ educationEntries }: { educationEntries: EducationEnt
             aria-hidden
             className="absolute bottom-3 left-[11px] top-3 w-[2px] rounded-full bg-slate-200 dark:bg-slate-700"
           />
-          <motion.span
+          <m.span
             aria-hidden
             style={{ scaleY: reduced ? 1 : lineScale }}
             className="absolute bottom-3 left-[11px] top-3 w-[2px] origin-top rounded-full bg-gradient-to-b from-primary via-teal-400 to-accent-lavender shadow-[0_0_10px_rgba(45,212,191,0.6)]"
           />
           {educationEntries.map((entry) => (
-            <motion.li
+            <m.li
               key={entry.degree}
               variants={staggerItem}
               className="relative"
             >
-              <motion.span
+              <m.span
                 aria-hidden
                 className="absolute -left-[27px] top-7 z-10 flex h-3.5 w-3.5 items-center justify-center rounded-full border-2 border-primary bg-[var(--background)] dark:border-teal-300"
                 initial={{ scale: 0 }}
@@ -73,7 +73,7 @@ export function Education({ educationEntries }: { educationEntries: EducationEnt
                 transition={{ type: "spring", stiffness: 400, damping: 15 }}
               >
                 <span className="h-1.5 w-1.5 rounded-full bg-primary dark:bg-teal-300" />
-              </motion.span>
+              </m.span>
               <div className="spotlight rounded-xl border border-slate-200/80 bg-white/75 p-6 dark:border-slate-700 dark:bg-slate-800/60"
             >
               <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
@@ -98,10 +98,10 @@ export function Education({ educationEntries }: { educationEntries: EducationEnt
                 </div>
               </div>
               </div>
-            </motion.li>
+            </m.li>
           ))}
-        </motion.ul>
-      </motion.div>
+        </m.ul>
+      </m.div>
     </SectionMotion>
   );
 }

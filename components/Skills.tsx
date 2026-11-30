@@ -5,7 +5,7 @@ import { SectionLabel } from "@/components/SectionLabel";
 import { SkillIcon } from "@/components/SkillIcon";
 
 import { RevealText } from "@/components/RevealText";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { HeadingAccent } from "@/components/HeadingAccent";
 import { SectionMotion } from "@/components/SectionMotion";
 import type { SkillCategory } from "@/data/portfolio";
@@ -32,7 +32,7 @@ export function Skills({ skillsByCategory }: { skillsByCategory: SkillCategory[]
       id="skills"
       className="px-4 py-16 sm:px-6 sm:py-20 md:px-8 lg:py-24"
     >
-      <motion.div
+      <m.div
         className="mx-auto max-w-content"
         variants={staggerContainer}
         initial="hidden"
@@ -41,25 +41,25 @@ export function Skills({ skillsByCategory }: { skillsByCategory: SkillCategory[]
       >
         <SectionLabel index={7} label="Toolkit" />
         <JugglingOctopus />
-        <motion.h2
+        <m.h2
           variants={staggerItem}
           className="font-heading text-3xl font-bold text-slate-900 dark:text-white md:text-4xl"
         >
           <RevealText text="Skills" />
           <HeadingAccent />
-        </motion.h2>
+        </m.h2>
         <div className="mt-10 space-y-10">
           {skillsByCategory.map((group) => (
-            <motion.div key={group.category} variants={staggerItem}>
+            <m.div key={group.category} variants={staggerItem}>
               <h3 className="font-heading text-sm font-semibold uppercase tracking-wide text-slate-800 dark:text-slate-200">
                 {group.category}
               </h3>
-              <motion.div
+              <m.div
                 className="mt-3 flex flex-wrap gap-2"
                 variants={chipContainer}
               >
                 {group.items.map((skill) => (
-                  <motion.span
+                  <m.span
                     key={skill}
                     variants={chipItem}
                     whileHover={{ y: -3, scale: 1.05 }}
@@ -72,13 +72,13 @@ export function Skills({ skillsByCategory }: { skillsByCategory: SkillCategory[]
                       className="h-3.5 w-3.5 shrink-0 transition-transform duration-300 group-hover/chip:rotate-[-12deg] group-hover/chip:scale-125"
                     />
                     {skill}
-                  </motion.span>
+                  </m.span>
                 ))}
-              </motion.div>
-            </motion.div>
+              </m.div>
+            </m.div>
           ))}
         </div>
-      </motion.div>
+      </m.div>
     </SectionMotion>
   );
 }

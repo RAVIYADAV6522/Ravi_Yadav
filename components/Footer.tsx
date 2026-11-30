@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { ArrowUp } from "lucide-react";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { SiLeetcode } from "react-icons/si";
@@ -26,7 +26,7 @@ export function Footer({ siteConfig }: { siteConfig: SiteConfig }) {
           </p>
           <div className="flex items-center gap-2">
             {socials.map(({ href, label, Icon }) => (
-              <motion.a
+              <m.a
                 key={label}
                 href={href}
                 target="_blank"
@@ -37,9 +37,9 @@ export function Footer({ siteConfig }: { siteConfig: SiteConfig }) {
                 className="flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-white/60 text-slate-600 backdrop-blur-sm hover:text-primary dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-300 dark:hover:text-teal-300"
               >
                 <Icon className="h-4 w-4" />
-              </motion.a>
+              </m.a>
             ))}
-            <motion.button
+            <m.button
               type="button"
               aria-label="Back to top"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
@@ -50,13 +50,13 @@ export function Footer({ siteConfig }: { siteConfig: SiteConfig }) {
             >
               Top
               <ArrowUp className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5" />
-            </motion.button>
+            </m.button>
           </div>
         </div>
       </div>
 
       {/* oversized faded signature */}
-      <motion.p
+      <m.p
         aria-hidden
         initial={{ opacity: 0, y: 40 }}
         whileInView={{ opacity: 1, y: 0 }}
@@ -71,7 +71,7 @@ export function Footer({ siteConfig }: { siteConfig: SiteConfig }) {
         }}
       >
         {siteConfig.name}
-      </motion.p>
+      </m.p>
     </footer>
   );
 }

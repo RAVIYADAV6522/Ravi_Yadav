@@ -5,7 +5,7 @@ import { ChevronDown, ChevronUp, ExternalLink } from "lucide-react";
 import {
   AnimatePresence,
   LayoutGroup,
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -77,13 +77,13 @@ function TiltCard({
     : scrollLiftProps(index);
 
   return (
-    <motion.div
+    <m.div
       layout
       {...enter}
       exit={{ opacity: 0, scale: 0.94, transition: { duration: 0.2 } }}
       className={cn(wide && "md:col-span-2")}
     >
-      <motion.article
+      <m.article
         style={{ rotateX, rotateY, transformPerspective: 1000 }}
         onPointerMove={onMove}
         onPointerLeave={onLeave}
@@ -94,8 +94,8 @@ function TiltCard({
         )}
       >
         {children}
-      </motion.article>
-    </motion.div>
+      </m.article>
+    </m.div>
   );
 }
 
@@ -152,7 +152,7 @@ export function Projects({ projects }: { projects: Project[] }) {
       aria-labelledby="projects-heading"
     >
       <div className="mx-auto max-w-content">
-        <motion.div
+        <m.div
           variants={staggerContainer}
           initial="hidden"
           whileInView="visible"
@@ -160,15 +160,15 @@ export function Projects({ projects }: { projects: Project[] }) {
           className="flex flex-col items-start"
         >
           <SectionLabel index={4} label="Work" />
-          <motion.h2
+          <m.h2
             variants={staggerItem}
             id="projects-heading"
             className="font-heading text-2xl font-bold text-slate-900 dark:text-white sm:text-3xl md:text-4xl"
           >
             <RevealText text="Check out my latest work" />
             <HeadingAccent />
-          </motion.h2>
-        </motion.div>
+          </m.h2>
+        </m.div>
 
         {/* filter chips */}
         <div
@@ -193,7 +193,7 @@ export function Projects({ projects }: { projects: Project[] }) {
                 )}
               >
                 {active && (
-                  <motion.span
+                  <m.span
                     layoutId="project-filter-pill"
                     className="absolute inset-0 rounded-full bg-slate-900 shadow-[0_8px_24px_-10px_rgba(15,23,42,0.6)] dark:bg-teal-300"
                     transition={{ type: "spring", stiffness: 420, damping: 32 }}
@@ -209,7 +209,7 @@ export function Projects({ projects }: { projects: Project[] }) {
         </div>
 
         <LayoutGroup>
-          <motion.div
+          <m.div
             layout
             className="mt-8 grid grid-cols-1 gap-6 sm:gap-8 md:grid-cols-2"
             id={moreRegionId}
@@ -269,12 +269,12 @@ export function Projects({ projects }: { projects: Project[] }) {
                 );
               })}
             </AnimatePresence>
-          </motion.div>
+          </m.div>
         </LayoutGroup>
 
         {hasMore && (
-          <motion.div layout className="mt-8 flex justify-center sm:mt-10">
-            <motion.button
+          <m.div layout className="mt-8 flex justify-center sm:mt-10">
+            <m.button
               type="button"
               onClick={() => {
                 setInteracted(true);
@@ -298,8 +298,8 @@ export function Projects({ projects }: { projects: Project[] }) {
                   <ChevronDown className="h-4 w-4" strokeWidth={2.5} aria-hidden />
                 </>
               )}
-            </motion.button>
-          </motion.div>
+            </m.button>
+          </m.div>
         )}
       </div>
     </section>

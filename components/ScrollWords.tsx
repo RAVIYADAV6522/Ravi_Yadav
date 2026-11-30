@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  motion,
+  m,
   useReducedMotion,
   useScroll,
   useTransform,
@@ -23,9 +23,9 @@ function Word({
 }) {
   const opacity = useTransform(progress, range, [0.18, 1]);
   return (
-    <motion.span style={{ opacity }} className={highlight ? highlightClass : undefined}>
+    <m.span style={{ opacity }} className={highlight ? highlightClass : undefined}>
       {children}
-    </motion.span>
+    </m.span>
   );
 }
 

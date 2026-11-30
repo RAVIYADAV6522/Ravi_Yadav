@@ -4,6 +4,7 @@ import { Inter, JetBrains_Mono, Outfit } from "next/font/google";
 import "./globals.css";
 import { PageLoader, introSkipScript } from "@/components/PageLoader";
 import { ThemeProvider } from "@/components/ThemeProvider";
+import { MotionProvider } from "@/components/MotionProvider";
 import { siteConfig } from "@/data/portfolio";
 
 const inter = Inter({
@@ -95,7 +96,9 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
         />
         <ThemeProvider>
-          <PageLoader>{children}</PageLoader>
+          <MotionProvider>
+            <PageLoader>{children}</PageLoader>
+          </MotionProvider>
         </ThemeProvider>
         <Analytics />
       </body>

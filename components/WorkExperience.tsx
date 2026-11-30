@@ -4,7 +4,7 @@ import { Highlighted } from "@/components/Highlighted";
 import { SectionLabel } from "@/components/SectionLabel";
 
 import { RevealText } from "@/components/RevealText";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useRef } from "react";
 import { SectionMotion } from "@/components/SectionMotion";
 import { DrummingMonkey } from "@/components/DrummingMonkey";
@@ -46,7 +46,7 @@ export function WorkExperience({ workExperience }: { workExperience: WorkEntry[]
         </div>
         <ul className="mt-12 space-y-10">
           {workExperience.map((job, idx) => (
-            <motion.li
+            <m.li
               key={job.company}
               {...scrollLiftProps(idx)}
               className="spotlight group rounded-xl border border-slate-200/80 bg-white/75 p-6 dark:border-slate-700 dark:bg-slate-800/60"
@@ -82,7 +82,7 @@ export function WorkExperience({ workExperience }: { workExperience: WorkEntry[]
                   </li>
                 ))}
               </ul>
-            </motion.li>
+            </m.li>
           ))}
         </ul>
       </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Download, ExternalLink, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import type { SiteConfig } from "@/data/portfolio";
@@ -40,7 +40,7 @@ export function ResumeModal({ siteConfig }: { siteConfig: SiteConfig }) {
   return (
     <AnimatePresence onExitComplete={() => setLoaded(false)}>
       {open && (
-        <motion.div
+        <m.div
           className="fixed inset-0 z-[95] flex items-center justify-center p-4 sm:p-8"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -51,7 +51,7 @@ export function ResumeModal({ siteConfig }: { siteConfig: SiteConfig }) {
             onClick={() => setOpen(false)}
             aria-hidden
           />
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-label={`${siteConfig.name} résumé`}
@@ -124,8 +124,8 @@ export function ResumeModal({ siteConfig }: { siteConfig: SiteConfig }) {
                 className="relative h-full w-full"
               />
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

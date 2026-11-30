@@ -3,7 +3,7 @@
 import type { ComponentType, ReactNode } from "react";
 import {
   AnimatePresence,
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -138,18 +138,18 @@ function DockSlot({
   const width = useTransform(scale, (s) => base * s);
 
   return (
-    <motion.div
+    <m.div
       ref={ref}
       style={{ width }}
       className="group relative flex shrink-0 flex-col items-center justify-end"
       onHoverStart={() => setHovered(true)}
       onHoverEnd={() => setHovered(false)}
     >
-      <motion.div style={{ scale }} className="origin-bottom">
+      <m.div style={{ scale }} className="origin-bottom">
         {children}
-      </motion.div>
+      </m.div>
       {active && (
-        <motion.span
+        <m.span
           layoutId="dock-active-dot"
           className="absolute -bottom-1 h-1 w-1 rounded-full bg-primary shadow-[0_0_8px_rgba(13,148,136,0.9)] dark:bg-teal-300"
           transition={{ type: "spring", stiffness: 420, damping: 30 }}
@@ -157,7 +157,7 @@ function DockSlot({
       )}
       <AnimatePresence>
         {hovered && (
-          <motion.span
+          <m.span
             initial={{ opacity: 0, y: 6, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 4, scale: 0.95 }}
@@ -165,10 +165,10 @@ function DockSlot({
             className="pointer-events-none absolute bottom-full mb-5 whitespace-nowrap rounded-md bg-slate-900/90 px-2 py-1 text-xs text-white shadow-lg dark:bg-slate-100 dark:text-slate-900"
           >
             {label}
-          </motion.span>
+          </m.span>
         )}
       </AnimatePresence>
-    </motion.div>
+    </m.div>
   );
 }
 
@@ -241,7 +241,7 @@ export function Navbar({ siteConfig }: { siteConfig: SiteConfig }) {
   );
 
   return (
-    <motion.nav
+    <m.nav
       initial={{ y: 80, opacity: 0, x: "-50%" }}
       animate={{ y: 0, opacity: 1, x: "-50%" }}
       transition={{ type: "spring", stiffness: 160, damping: 20, delay: 0.6 }}
@@ -256,7 +256,7 @@ export function Navbar({ siteConfig }: { siteConfig: SiteConfig }) {
         if (item.kind === "palette") {
           return (
             <DockSlot key="palette" mouseX={mouseX} label={item.label}>
-              <motion.button
+              <m.button
                 type="button"
                 whileTap={{ scale: 0.9 }}
                 onClick={() => window.dispatchEvent(new CustomEvent(EVENTS.palette))}
@@ -264,7 +264,7 @@ export function Navbar({ siteConfig }: { siteConfig: SiteConfig }) {
                 aria-label="Open command menu"
               >
                 <Command className="h-4 w-4 sm:h-5 sm:w-5" />
-              </motion.button>
+              </m.button>
             </DockSlot>
           );
         }
@@ -272,7 +272,7 @@ export function Navbar({ siteConfig }: { siteConfig: SiteConfig }) {
         if (item.kind === "theme") {
           return (
             <DockSlot key="theme" mouseX={mouseX} label={item.label}>
-              <motion.button
+              <m.button
                 type="button"
                 whileTap={{ scale: 0.9 }}
                 onClick={(e) => toggleTheme(e)}
@@ -280,7 +280,7 @@ export function Navbar({ siteConfig }: { siteConfig: SiteConfig }) {
                 aria-label="Toggle light or dark mode"
               >
                 <AnimatePresence mode="wait" initial={false}>
-                  <motion.span
+                  <m.span
                     key={mounted && resolvedTheme === "dark" ? "sun" : "moon"}
                     initial={{ rotate: -90, scale: 0.4, opacity: 0 }}
                     animate={{ rotate: 0, scale: 1, opacity: 1 }}
@@ -293,9 +293,9 @@ export function Navbar({ siteConfig }: { siteConfig: SiteConfig }) {
                     ) : (
                       <Moon className="h-4 w-4 sm:h-5 sm:w-5" />
                     )}
-                  </motion.span>
+                  </m.span>
                 </AnimatePresence>
-              </motion.button>
+              </m.button>
             </DockSlot>
           );
         }
@@ -311,7 +311,7 @@ export function Navbar({ siteConfig }: { siteConfig: SiteConfig }) {
               label={item.label}
               active={isActive}
             >
-              <motion.button
+              <m.button
                 type="button"
                 whileTap={{ scale: 0.9 }}
                 onClick={() => scrollToId(item.id)}
@@ -320,14 +320,14 @@ export function Navbar({ siteConfig }: { siteConfig: SiteConfig }) {
                 aria-current={isActive ? "true" : undefined}
               >
                 <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
-              </motion.button>
+              </m.button>
             </DockSlot>
           );
         }
 
         return (
           <DockSlot key={item.href} mouseX={mouseX} label={item.label}>
-            <motion.a
+            <m.a
               href={item.href}
               target="_blank"
               rel="noopener noreferrer"
@@ -336,10 +336,10 @@ export function Navbar({ siteConfig }: { siteConfig: SiteConfig }) {
               aria-label={item.label}
             >
               <Icon className="h-4 w-4 sm:h-5 sm:w-5" />
-            </motion.a>
+            </m.a>
           </DockSlot>
         );
       })}
-    </motion.nav>
+    </m.nav>
   );
 }

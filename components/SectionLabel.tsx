@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { easingSmooth } from "@/lib/motion";
 import { cn } from "@/lib/utils";
 
@@ -17,7 +17,7 @@ export function SectionLabel({
   className?: string;
 }) {
   return (
-    <motion.span
+    <m.span
       className={cn(
         "mb-3 inline-flex items-center gap-2.5 font-mono text-xs font-medium uppercase tracking-[0.22em] text-primary dark:text-teal-300",
         className
@@ -28,7 +28,7 @@ export function SectionLabel({
       transition={{ duration: 0.6, ease: easingSmooth }}
     >
       <span className="tabular-nums">{String(index).padStart(2, "0")}</span>
-      <motion.span
+      <m.span
         aria-hidden
         className="h-px w-8 origin-left bg-current opacity-60"
         initial={{ scaleX: 0 }}
@@ -37,6 +37,6 @@ export function SectionLabel({
         transition={{ duration: 0.8, ease: easingSmooth, delay: 0.15 }}
       />
       <span>{label}</span>
-    </motion.span>
+    </m.span>
   );
 }

@@ -3,7 +3,7 @@
 import { SectionLabel } from "@/components/SectionLabel";
 
 import { RevealText } from "@/components/RevealText";
-import { motion, useInView } from "framer-motion";
+import { m, useInView } from "framer-motion";
 import { useRef } from "react";
 import { CountUpText } from "@/components/CountUpText";
 import { EatingPanda } from "@/components/EatingPanda";
@@ -41,7 +41,7 @@ export function HonorsAwards({ honorsAwards }: { honorsAwards: Award[] }) {
         </div>
         <ul className="mt-12 space-y-8">
           {honorsAwards.map((award, i) => (
-            <motion.li
+            <m.li
               key={award.title}
               {...scrollLiftProps(i)}
               className="group relative border-b border-slate-200/80 pb-8 pl-5 last:border-0 dark:border-slate-700"
@@ -64,7 +64,7 @@ export function HonorsAwards({ honorsAwards }: { honorsAwards: Award[] }) {
               <p className="mt-3 text-sm leading-relaxed text-slate-600 dark:text-slate-300">
                 {award.description}
               </p>
-            </motion.li>
+            </m.li>
           ))}
         </ul>
       </div>

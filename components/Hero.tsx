@@ -2,7 +2,7 @@
 
 import {
   AnimatePresence,
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -69,7 +69,7 @@ export function Hero({ hero, siteConfig }: HeroProps) {
       className="relative flex flex-col px-4 pb-12 pt-16 sm:px-6 sm:pb-14 sm:pt-20 md:px-8 md:pb-16 md:pt-20"
     >
       <div className="mx-auto flex w-full min-w-0 max-w-content flex-col gap-8 sm:gap-10 md:flex-row md:items-center md:justify-between md:gap-12">
-        <motion.div
+        <m.div
           className="min-w-0 max-w-xl md:w-[55%]"
           initial="hidden"
           animate="visible"
@@ -78,7 +78,7 @@ export function Hero({ hero, siteConfig }: HeroProps) {
             visible: { transition: { staggerChildren: 0.12 } },
           }}
         >
-          <motion.div variants={child} transition={{ duration: 0.5 }} className="mb-5">
+          <m.div variants={child} transition={{ duration: 0.5 }} className="mb-5">
             <span className="inline-flex items-center gap-2 rounded-full border border-primary/25 bg-white/60 px-3 py-1 text-xs font-medium text-slate-700 shadow-sm backdrop-blur-md dark:border-teal-400/25 dark:bg-slate-900/50 dark:text-slate-200">
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75 motion-reduce:animate-none" />
@@ -86,8 +86,8 @@ export function Hero({ hero, siteConfig }: HeroProps) {
               </span>
               {hero.availability}
             </span>
-          </motion.div>
-          <motion.h1
+          </m.div>
+          <m.h1
             variants={child}
             transition={{ duration: 0.5 }}
             className="font-heading text-[clamp(1.625rem,5vw+0.5rem,3rem)] font-bold tracking-tight text-slate-900 dark:text-white md:text-5xl"
@@ -98,11 +98,11 @@ export function Hero({ hero, siteConfig }: HeroProps) {
               highlight={siteConfig.name}
               wave="👋"
             />
-          </motion.h1>
+          </m.h1>
           {/* Only the greeting types; the summary glides in (much faster to read).
               It stays visible in the server HTML (no fade) because it is the page's
               largest text on phones; hiding it until JS loads delayed LCP by ~3 s. */}
-          <motion.p
+          <m.p
             variants={{
               hidden: { opacity: 1, y: 16 },
               visible: {
@@ -114,8 +114,8 @@ export function Hero({ hero, siteConfig }: HeroProps) {
             className="mt-4 text-pretty text-base font-medium leading-relaxed text-slate-700 dark:text-slate-200"
           >
             {hero.summaryLine}
-          </motion.p>
-          <motion.ul
+          </m.p>
+          <m.ul
             variants={child}
             transition={{ duration: 0.5 }}
             className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start"
@@ -133,15 +133,15 @@ export function Hero({ hero, siteConfig }: HeroProps) {
                 </a>
               </li>
             ))}
-          </motion.ul>
-          <motion.div
+          </m.ul>
+          <m.div
             variants={child}
             transition={{ duration: 0.5 }}
             className="mt-8 flex flex-wrap justify-center gap-3 sm:justify-start"
           >
             {siteConfig.resumes.map((r) => (
             <Magnetic key={r.id}>
-            <motion.a
+            <m.a
               href={resumeHref(r.path, siteConfig.resumeCacheKey)}
               target="_blank"
               rel="noopener noreferrer"
@@ -152,11 +152,11 @@ export function Hero({ hero, siteConfig }: HeroProps) {
               transition={springSnappy}
             >
               {r.label} resume
-            </motion.a>
+            </m.a>
             </Magnetic>
             ))}
             <Magnetic>
-            <motion.a
+            <m.a
               href="#projects"
               className={`${ctaMotion} bg-accent-lavender`}
               whileHover={{ scale: 1.06, y: -2 }}
@@ -164,10 +164,10 @@ export function Hero({ hero, siteConfig }: HeroProps) {
               transition={springSnappy}
             >
               projects
-            </motion.a>
+            </m.a>
             </Magnetic>
             <Magnetic>
-            <motion.a
+            <m.a
               href="#contact"
               className={`${ctaMotion} bg-accent-coral`}
               whileHover={{ scale: 1.06, y: -2 }}
@@ -175,10 +175,10 @@ export function Hero({ hero, siteConfig }: HeroProps) {
               transition={springSnappy}
             >
               contact
-            </motion.a>
+            </m.a>
             </Magnetic>
             <Magnetic>
-            <motion.a
+            <m.a
               href="https://build-stack-ai.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
@@ -200,19 +200,19 @@ export function Hero({ hero, siteConfig }: HeroProps) {
               >
                 <path d="M13.5 6H5.25A2.25 2.25 0 0 0 3 8.25v10.5A2.25 2.25 0 0 0 5.25 21h10.5a2.25 2.25 0 0 0 2.25-2.25V10.5M10 14 21 3m0 0h-5.25M21 3v5.25" />
               </svg>
-            </motion.a>
+            </m.a>
             </Magnetic>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
 
-        <motion.div
+        <m.div
           className="flex shrink-0 justify-center md:justify-end"
           initial={{ opacity: 0, scale: 0.92, rotate: -4 }}
           animate={{ opacity: 1, scale: 1, rotate: 0 }}
           transition={{ type: "spring", stiffness: 160, damping: 18, delay: 0.18 }}
           style={{ y: avatarY }}
         >
-          <motion.div
+          <m.div
             className="relative h-32 w-32 [perspective:800px] sm:h-40 sm:w-40"
             animate={reduced ? undefined : { y: [0, -8, 0] }}
             transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
@@ -225,7 +225,7 @@ export function Hero({ hero, siteConfig }: HeroProps) {
             <AnimatePresence>
               {cloudOpen && (
                 <div role="status" className="pointer-events-none absolute bottom-full left-1/2 z-20 mb-5 -translate-x-1/2">
-                <motion.div
+                <m.div
                   className="relative [filter:drop-shadow(0_6px_14px_rgba(15,23,42,0.18))]"
                   initial={{ opacity: 0, y: 10, scale: 0.8 }}
                   animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -244,7 +244,7 @@ export function Hero({ hero, siteConfig }: HeroProps) {
                   {/* Thought-bubble trail down to the photo. */}
                   <span aria-hidden className="absolute -bottom-3 left-1/2 h-3 w-3 -translate-x-1/2 rounded-full bg-white dark:bg-slate-800" />
                   <span aria-hidden className="absolute -bottom-[1.375rem] left-[calc(50%+6px)] h-2 w-2 rounded-full bg-white dark:bg-slate-800" />
-                </motion.div>
+                </m.div>
                 </div>
               )}
             </AnimatePresence>
@@ -254,7 +254,7 @@ export function Hero({ hero, siteConfig }: HeroProps) {
               data-pause-offscreen
               className="absolute -inset-6 rounded-full bg-gradient-to-tr from-teal-400/40 via-accent-mint/30 to-accent-lavender/40 blur-2xl motion-safe:animate-pulse"
             />
-            <motion.div
+            <m.div
               className="relative h-full w-full rounded-full"
               style={{ rotateX, rotateY, transformStyle: "preserve-3d" }}
             >
@@ -278,9 +278,9 @@ export function Hero({ hero, siteConfig }: HeroProps) {
                 onError={() => setAvatarSrc("/avatar.svg")}
                 className="relative h-32 w-32 rounded-full object-cover shadow-xl sm:h-40 sm:w-40"
               />
-            </motion.div>
-          </motion.div>
-        </motion.div>
+            </m.div>
+          </m.div>
+        </m.div>
       </div>
     </section>
   );

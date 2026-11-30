@@ -3,7 +3,7 @@
 import { SectionLabel } from "@/components/SectionLabel";
 
 import { RevealText } from "@/components/RevealText";
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { FaGithub, FaLinkedin } from "react-icons/fa6";
 import { SiLeetcode } from "react-icons/si";
 import type { ContactContent, SiteConfig } from "@/data/portfolio";
@@ -22,7 +22,7 @@ export function Contact({ contact, siteConfig }: { contact: ContactContent; site
       className="px-4 py-16 text-center sm:px-6 sm:py-20 md:px-8 lg:py-24"
     >
       <div className="mx-auto max-w-content">
-        <motion.div
+        <m.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -39,7 +39,7 @@ export function Contact({ contact, siteConfig }: { contact: ContactContent; site
           <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
           <Magnetic className="border-orbit group relative inline-flex rounded-full">
           <ContactBird />
-          <motion.a
+          <m.a
             href={`https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(siteConfig.email)}`}
             target="_blank"
             rel="noopener noreferrer"
@@ -49,9 +49,9 @@ export function Contact({ contact, siteConfig }: { contact: ContactContent; site
             transition={springSnappy}
           >
             {contact.cta}
-          </motion.a>
+          </m.a>
           </Magnetic>
-          <motion.button
+          <m.button
             type="button"
             onClick={() => copyText(siteConfig.email, "Email copied")}
             whileHover={{ y: -2 }}
@@ -61,7 +61,7 @@ export function Contact({ contact, siteConfig }: { contact: ContactContent; site
           >
             <Copy className="h-4 w-4 transition-transform group-hover:-rotate-6" />
             <span className="font-mono text-xs sm:text-sm">{siteConfig.email}</span>
-          </motion.button>
+          </m.button>
           </div>
           <div className="mt-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-4 text-sm font-medium text-slate-600 dark:text-slate-300">
             <a
@@ -92,7 +92,7 @@ export function Contact({ contact, siteConfig }: { contact: ContactContent; site
               LeetCode
             </a>
           </div>
-        </motion.div>
+        </m.div>
       </div>
     </SectionMotion>
   );

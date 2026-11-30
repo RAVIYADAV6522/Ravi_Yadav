@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import { Check } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { EVENTS } from "@/lib/events";
@@ -31,7 +31,7 @@ export function Toaster() {
     >
       <AnimatePresence>
         {msg && (
-          <motion.div
+          <m.div
             key={msg.id}
             initial={{ opacity: 0, y: 16, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -43,7 +43,7 @@ export function Toaster() {
               <Check className="h-3.5 w-3.5" strokeWidth={3} />
             </span>
             {msg.text}
-          </motion.div>
+          </m.div>
         )}
       </AnimatePresence>
     </div>

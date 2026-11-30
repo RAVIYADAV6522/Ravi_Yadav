@@ -1,6 +1,6 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, m } from "framer-motion";
 import {
   ArrowUp,
   Copy,
@@ -209,7 +209,7 @@ export function CommandPalette({ siteConfig }: { siteConfig: SiteConfig }) {
   return (
     <AnimatePresence>
       {open && (
-        <motion.div
+        <m.div
           className="fixed inset-0 z-[90] flex items-start justify-center px-4 pt-[14vh]"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -217,7 +217,7 @@ export function CommandPalette({ siteConfig }: { siteConfig: SiteConfig }) {
           transition={{ duration: 0.18 }}
         >
           <div className="absolute inset-0 bg-slate-900/30 backdrop-blur-sm" onClick={close} aria-hidden />
-          <motion.div
+          <m.div
             role="dialog"
             aria-modal="true"
             aria-label="Command menu"
@@ -270,7 +270,7 @@ export function CommandPalette({ siteConfig }: { siteConfig: SiteConfig }) {
                       )}
                     >
                       {i === active && (
-                        <motion.span
+                        <m.span
                           layoutId="cmd-active"
                           className="absolute inset-0 rounded-lg bg-primary/10 dark:bg-teal-300/10"
                           transition={{ type: "spring", stiffness: 500, damping: 35 }}
@@ -288,8 +288,8 @@ export function CommandPalette({ siteConfig }: { siteConfig: SiteConfig }) {
               <span>↑↓ to move · ↵ to select</span>
               <span>⌘K / Ctrl K</span>
             </div>
-          </motion.div>
-        </motion.div>
+          </m.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

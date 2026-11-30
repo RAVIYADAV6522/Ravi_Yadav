@@ -1,6 +1,6 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { m } from "framer-motion";
 import { cn } from "@/lib/utils";
 
 /**
@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
  */
 export function HeadingAccent({ className }: { className?: string }) {
   return (
-    <motion.span
+    <m.span
       aria-hidden
       className={cn(
         "mt-3 block h-[3px] w-16 origin-left rounded-full bg-gradient-to-r from-primary via-accent-mint to-accent-lavender",

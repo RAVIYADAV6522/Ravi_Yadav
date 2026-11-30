@@ -1,7 +1,7 @@
 "use client";
 
 import {
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -38,7 +38,7 @@ function ScrollProgress() {
   });
 
   return (
-    <motion.div
+    <m.div
       aria-hidden
       style={{ scaleX }}
       className="fixed inset-x-0 top-0 z-[70] h-[3px] origin-left bg-gradient-to-r from-accent-mint via-accent-lavender to-accent-coral shadow-[0_0_12px_rgba(110,231,183,0.7)]"
@@ -70,7 +70,7 @@ function CursorGlow() {
   if (!enabled) return null;
 
   return (
-    <motion.div
+    <m.div
       aria-hidden
       style={{ x: sx, y: sy }}
       className="pointer-events-none fixed left-0 top-0 z-[1] -ml-[300px] -mt-[300px] h-[600px] w-[600px] rounded-full bg-[radial-gradient(circle,rgba(45,212,191,0.13),rgba(165,180,252,0.08)_40%,transparent_68%)] dark:bg-[radial-gradient(circle,rgba(45,212,191,0.11),rgba(129,140,248,0.07)_40%,transparent_68%)]"
