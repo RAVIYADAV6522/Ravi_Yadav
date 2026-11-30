@@ -49,7 +49,7 @@ export function WorkExperience({ workExperience }: { workExperience: WorkEntry[]
             <motion.li
               key={job.company}
               {...scrollLiftProps(idx)}
-              className="spotlight group rounded-xl border border-slate-200/80 bg-white/60 p-6 backdrop-blur-sm dark:border-slate-700 dark:bg-slate-800/40"
+              className="spotlight group rounded-xl border border-slate-200/80 bg-white/75 p-6 dark:border-slate-700 dark:bg-slate-800/60"
             >
               <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div className="flex gap-4">

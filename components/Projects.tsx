@@ -89,7 +89,7 @@ function TiltCard({
         onPointerLeave={onLeave}
         whileHover={{ y: -4, transition: springSnappy }}
         className={cn(
-          "spotlight group flex h-full flex-col gap-5 rounded-xl border border-slate-200/80 bg-white/60 p-5 backdrop-blur-sm dark:border-slate-700 dark:bg-slate-800/40 sm:p-6",
+          "spotlight group flex h-full flex-col gap-5 rounded-xl border border-slate-200/80 bg-white/75 p-5 dark:border-slate-700 dark:bg-slate-800/60 sm:p-6",
           wide && "md:flex-row md:items-stretch md:gap-6"
         )}
       >

@@ -32,7 +32,7 @@ export function TechMarquee({ skillsByCategory }: { skillsByCategory: SkillCateg
                 {row.map((item) => (
                   <span
                     key={`${copy}-${item}`}
-                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-200/80 bg-white/60 px-4 py-1.5 text-sm font-medium text-slate-600 shadow-sm backdrop-blur-sm transition-colors hover:border-primary/50 hover:text-primary dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-300 dark:hover:text-teal-300"
+                    className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-slate-200/80 bg-white/75 px-4 py-1.5 text-sm font-medium text-slate-600 shadow-sm transition-colors hover:border-primary/50 hover:text-primary dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300 dark:hover:text-teal-300"
                   >
                     <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-accent-mint to-accent-lavender" />
                     {item}

@@ -31,7 +31,7 @@ export function AchievementsActivities({
             <motion.li
               key={i}
               {...scrollLiftProps(i)}
-              className="spotlight flex gap-3 rounded-xl border border-slate-200/80 bg-white/60 p-5 text-base leading-relaxed text-slate-700 backdrop-blur-sm dark:border-slate-700 dark:bg-slate-800/40 dark:text-slate-300"
+              className="spotlight flex gap-3 rounded-xl border border-slate-200/80 bg-white/75 p-5 text-base leading-relaxed text-slate-700 dark:border-slate-700 dark:bg-slate-800/60 dark:text-slate-300"
             >
               <span className="relative mt-1.5 flex h-2 w-2 shrink-0" aria-hidden>
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary/60 [animation-duration:2.2s] motion-reduce:animate-none" />

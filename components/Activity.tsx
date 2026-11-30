@@ -107,7 +107,7 @@ export function Activity({ siteConfig }: { siteConfig: SiteConfig }) {
         <div className="mt-10 grid grid-cols-1 gap-6 [&>*]:min-w-0">
           <motion.div
             {...scrollLiftProps(0)}
-            className="spotlight rounded-xl border border-slate-200/80 bg-white/60 p-5 backdrop-blur-sm dark:border-slate-700 dark:bg-slate-800/40 sm:p-6"
+            className="spotlight rounded-xl border border-slate-200/80 bg-white/75 p-5 dark:border-slate-700 dark:bg-slate-800/60 sm:p-6"
           >
             <div className="mb-4 flex items-center justify-between gap-3">
               <h3 className="flex items-center gap-2 font-heading text-lg font-semibold text-slate-900 dark:text-white">
@@ -141,7 +141,7 @@ export function Activity({ siteConfig }: { siteConfig: SiteConfig }) {
 
           <motion.div
             {...scrollLiftProps(1)}
-            className="spotlight rounded-xl border border-slate-200/80 bg-white/60 p-5 backdrop-blur-sm dark:border-slate-700 dark:bg-slate-800/40 sm:p-6"
+            className="spotlight rounded-xl border border-slate-200/80 bg-white/75 p-5 dark:border-slate-700 dark:bg-slate-800/60 sm:p-6"
           >
             <div className="mb-4 flex items-center justify-between gap-3">
               <h3 className="flex items-center gap-2 font-heading text-lg font-semibold text-slate-900 dark:text-white">
