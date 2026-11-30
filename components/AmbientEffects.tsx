@@ -114,13 +114,13 @@ function SpotlightTracker() {
 }
 
 /**
- * Infinite decorative loops (Contact glow border, hero halo/ring) keep repainting
+ * Infinite decorative loops (Contact glow border, hero halo/ring, skills marquee) keep repainting
  * even when scrolled away. Tag them .is-offscreen while out of view; CSS pauses them.
  */
 function OffscreenPauser() {
   useEffect(() => {
     const els = document.querySelectorAll<HTMLElement>(
-      ".border-orbit, [data-pause-offscreen]"
+      ".border-orbit, .marquee, [data-pause-offscreen]"
     );
     if (!els.length || !("IntersectionObserver" in window)) return;
     const io = new IntersectionObserver(
