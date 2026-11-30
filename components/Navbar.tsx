@@ -64,35 +64,40 @@ function scrollToId(id: string) {
   document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
 }
 
-/** Which dock section is currently on screen (by DOM order, not dock order). */
+/**
+ * Which dock section is currently on screen: the last section (in DOM order)
+ * that reaches the top 40% of the viewport. An IntersectionObserver does the
+ * measuring, so nothing calls getBoundingClientRect on every scroll frame.
+ */
 function useActiveSection(ids: string[]) {
   const [active, setActive] = useState<string>(ids[0] ?? "");
 
   useEffect(() => {
-    let frame = 0;
-    const compute = () => {
-      frame = 0;
-      const line = window.innerHeight * 0.4;
-      let best: { id: string; top: number } | null = null;
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (!el) continue;
-        const top = el.getBoundingClientRect().top;
-        if (top <= line && (!best || top > best.top)) best = { id, top };
-      }
-      setActive(best?.id ?? ids[0] ?? "");
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(compute);
-    };
-    compute();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      if (frame) cancelAnimationFrame(frame);
-    };
+    const els = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => !!el)
+      .sort((a, b) =>
+        a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING ? -1 : 1
+      );
+    if (!els.length || !("IntersectionObserver" in window)) return;
+
+    const visible = new Set<Element>();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) visible.add(e.target);
+          else visible.delete(e.target);
+        }
+        // Between sections nothing is in the band: keep the previous one.
+        let current: HTMLElement | undefined;
+        for (const el of els) if (visible.has(el)) current = el;
+        if (current) setActive(current.id);
+      },
+      // Band = top 40% of the viewport (matches the old "top <= 40%" rule).
+      { rootMargin: "0px 0px -60% 0px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
   }, [ids]);
 
   return active;
