@@ -74,20 +74,22 @@ body {
 
   .bg-dot-grid {
     background-color: var(--background);
+  }
+  /* Dots live on their own fixed, composited layer. `background-attachment: fixed`
+     looked the same but forced a full-viewport repaint on every scroll frame. */
+  .bg-dot-grid::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
     background-image: radial-gradient(
       circle,
       var(--dot-color) 1px,
       transparent 1px
     );
     background-size: 32px 32px;
-    background-attachment: fixed;
-  }
-
-  @media (max-width: 768px) {
-    .bg-dot-grid {
-      /* fixed backgrounds can jitter on mobile Safari */
-      background-attachment: scroll;
-    }
+    transform: translateZ(0);
   }
 
   /* ---------- Brand gradient text (name, accents) ---------- */
