@@ -229,7 +229,7 @@ export type Publication = {
   /** Published paper (e.g. IEEE Xplore); the title links here when set. */
   paperUrl?: string;
   paperLabel?: string;
-  githubUrl: string;
+  githubUrl?: string;
   githubLabel?: string;
 };
 
@@ -246,8 +246,6 @@ export const publications: Publication[] = [
     ],
     paperUrl: "https://ieeexplore.ieee.org/abstract/document/11749997",
     paperLabel: "IEEE Xplore",
-    githubUrl: "https://github.com/HackHeroic/Watt-IF",
-    githubLabel: "Watt-IF on GitHub",
   },
 ];
 
@@ -301,7 +299,6 @@ export const projects: Project[] = [
       "Data Mining",
       "Graph Theory",
     ],
-    githubUrl: "https://github.com/HackHeroic/Watt-IF",
     bullets: [
       "KAT-PatchTST (Stage 1, 2nd author, IEEE APPEEC 2026): Developed a **physics-informed load forecaster** for U.S. balancing authorities (BAs) combining a channel-independent PatchTST backbone, TimeXer-style cross-attention, a **Kirchhoff conservation regularizer** and ReLoBRaLo dynamic loss balancing. Reached **3.65% demand MAPE** across six BAs on the EIA-930 protocol, inside the published accuracy tier, with **~3.9M parameters** (comparable in size to the 2.0–6.5M baselines).",
       "Stage 2 (In Development): Extending the forecasting framework toward **operational feasibility analysis** over the BA interchange network to identify systemic bottlenecks and quantify **node criticality** from forecasted grid states.",

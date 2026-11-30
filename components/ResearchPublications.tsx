@@ -90,15 +90,17 @@ export function ResearchPublications({ publications }: { publications: Publicati
                     <ExternalLink className="h-3.5 w-3.5" />
                   </a>
                 )}
-                <a
-                  href={pub.githubUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-fit items-center gap-1 text-sm font-medium text-slate-700 hover:text-primary dark:text-slate-300"
-                >
-                  {pub.githubLabel ?? "GitHub repository"}
-                  <ExternalLink className="h-3.5 w-3.5" />
-                </a>
+                {pub.githubUrl && (
+                  <a
+                    href={pub.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex w-fit items-center gap-1 text-sm font-medium text-slate-700 hover:text-primary dark:text-slate-300"
+                  >
+                    {pub.githubLabel ?? "GitHub repository"}
+                    <ExternalLink className="h-3.5 w-3.5" />
+                  </a>
+                )}
               </div>
             </m.li>
           ))}

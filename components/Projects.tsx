@@ -242,7 +242,7 @@ export function Projects({ projects }: { projects: Project[] }) {
                       <h3 className="font-heading text-lg font-semibold text-slate-900 transition-colors duration-300 group-hover:text-primary dark:text-white dark:group-hover:text-teal-300">
                         {project.title}
                       </h3>
-                      <div className="mt-3 flex flex-wrap gap-2">
+                      <div className="mt-3 flex flex-wrap gap-2 empty:hidden">
                         {project.githubUrl && linkPill(project.githubUrl, "GitHub")}
                         {project.demoUrl?.trim() && linkPill(project.demoUrl.trim(), "Demo")}
                         {project.reportUrl && linkPill(project.reportUrl, "Report")}
