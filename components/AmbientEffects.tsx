@@ -22,6 +22,7 @@ export function AmbientEffects() {
       <ScrollProgress />
       <CursorGlow />
       <SpotlightTracker />
+      <OffscreenPauser />
       <LiteMode />
       <PartyMode />
     </>
@@ -109,6 +110,30 @@ function SpotlightTracker() {
     };
   }, []);
 
+  return null;
+}
+
+/**
+ * Infinite decorative loops (Contact glow border, hero halo/ring) keep repainting
+ * even when scrolled away. Tag them .is-offscreen while out of view; CSS pauses them.
+ */
+function OffscreenPauser() {
+  useEffect(() => {
+    const els = document.querySelectorAll<HTMLElement>(
+      ".border-orbit, [data-pause-offscreen]"
+    );
+    if (!els.length || !("IntersectionObserver" in window)) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          e.target.classList.toggle("is-offscreen", !e.isIntersecting);
+        }
+      },
+      { rootMargin: "100px" }
+    );
+    els.forEach((el) => io.observe(el));
+    return () => io.disconnect();
+  }, []);
   return null;
 }
 

@@ -251,6 +251,7 @@ export function Hero({ hero, siteConfig }: HeroProps) {
             {/* soft glow halo */}
             <div
               aria-hidden
+              data-pause-offscreen
               className="absolute -inset-6 rounded-full bg-gradient-to-tr from-teal-400/40 via-accent-mint/30 to-accent-lavender/40 blur-2xl motion-safe:animate-pulse"
             />
             <motion.div
@@ -260,6 +261,7 @@ export function Hero({ hero, siteConfig }: HeroProps) {
               {/* rotating teal ring (keeps the original teal ring look) */}
               <div
                 aria-hidden
+                data-pause-offscreen
                 className="absolute -inset-[6px] rounded-full bg-[conic-gradient(from_0deg,#2dd4bf,#6ee7b7,#a5b4fc,#2dd4bf)] motion-safe:animate-[spin_6s_linear_infinite]"
               />
               <div

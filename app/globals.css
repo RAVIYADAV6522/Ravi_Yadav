@@ -1206,3 +1206,13 @@ body {
   from { transform: translateX(-100%); }
   to { transform: translateX(200%); }
 }
+
+/* ==========================================================================
+   Pause decorative loops while off-screen (toggled by AmbientEffects)
+   ========================================================================== */
+.is-offscreen,
+.is-offscreen::before,
+.is-offscreen::after,
+.is-offscreen * {
+  animation-play-state: paused !important;
+}
